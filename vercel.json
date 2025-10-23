@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "backend/api/main.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "frontend/package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "build"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "backend/api/main.py"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "frontend/build/$1"
+    }
+  ],
+  "env": {
+    "OPENAI_API_KEY": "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"
+  }
+}

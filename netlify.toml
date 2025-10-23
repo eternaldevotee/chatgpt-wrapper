@@ -1,0 +1,11 @@
+[build]
+  publish = "frontend/build"
+  command = "cd frontend && npm install && npm run build"
+
+[build.environment]
+  REACT_APP_API_URL = "https://your-backend-url.herokuapp.com"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
